@@ -2,13 +2,20 @@ const programChairs = [
     { name: "Chandan Prakash", affiliation: "TCS Research" },
     { name: "Ezudheen P", affiliation: "GEC Trissur" },
     { name: "KV Raghavan", affiliation: "Indian Institute of Science, Bangalore" },
+    { name: "Mrityunjay Kumar", affiliation: "Palash" },
     { name: "Pavan Chittimalli", affiliation: "TCS Research" },
     { name: "Rohit Mehra", affiliation: "Accenture Labs" },
+    { name: "Santosh Singh Rathore", affiliation: "ABV-IIITM Gwalior" },
+    { name: "Saurabh Joshi", affiliation: "Fractional CTO, Cerify" },
     { name: "Sayandeep Mitra", affiliation: "TCS Research" },
     { name: "Snigdha Athaiya", affiliation: "" },
     { name: "Stanly Samuel", affiliation: "Collins Aerospace" },
     { name: "Sujit Kumar Chakrabarti", affiliation: "IIIT Bangalore" },
+    { name: "Umamaheswara Sharma B", affiliation: "National Institute of Technology Calicut" },
+    { name: "Unnikrishnan C", affiliation: "IIT PALAKKAD" },
+    { name: "Vahida Attar", affiliation: "COEP Technological University, Pune" },
     { name: "Vinay Raj", affiliation: "National Institute of Technology Warangal" },
+    { name: "Yashodhara V. Haribhakta", affiliation: "College of Engineering Pune" },
 ];
 
 const ProgramChairs = () => {
