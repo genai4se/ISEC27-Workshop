@@ -100,7 +100,7 @@ export const importantDates = [
     },
     {
         oldDate: "14 Dec 2026",
-        newDate: "26 Dec 2026",
+        newDate: "22 Dec 2026",
         label: "Camera-Ready Submission",
         description: "Camera-ready submission deadline.",
     },
