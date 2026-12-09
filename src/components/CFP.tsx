@@ -88,18 +88,19 @@ const acceptanceCriteria = [
 
 export const importantDates = [
     {
-        oldDate: "8 Nov 2026",
-        newDate: "16 Nov 2026",
+        date: "16 Nov 2026",
         label: "Submission Deadline",
         description: "The paper submission deadline is strict and will not be extended.",
     },
     {
-        date: "8 Dec 2026",
+        oldDate: "8 Dec 2026",
+        newDate: "16 Dec 2026",
         label: "Acceptance Notification",
         description: "Notification of acceptance.",
     },
     {
-        date: "14 Dec 2026",
+        oldDate: "14 Dec 2026",
+        newDate: "26 Dec 2026",
         label: "Camera-Ready Submission",
         description: "Camera-ready submission deadline.",
     },
@@ -250,7 +251,7 @@ const CFP = () => {
 
                 </section>
 
-                  {/* Important Dates */}
+                {/* Important Dates */}
                 <section
                     id="importantDates"
                     className="mt-12 scroll-mt-24"
@@ -435,7 +436,7 @@ const CFP = () => {
                     </div>
 
                     <Card className="border border-border p-6 shadow-card md:p-8">
-                          <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+                        <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
                             Submissions will be reviewed by experts from academia
                             and industry. Selection will consider the importance
                             of the problem, originality, clarity of articulation,
@@ -451,7 +452,7 @@ const CFP = () => {
                     </Card>
                 </section>
 
-              
+
             </div>
         </section>
     );
