@@ -37,7 +37,9 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState("home");
 
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const mobileNavRef = useRef<HTMLElement>(null);
 
+  // Handle scroll and active navigation section
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
@@ -77,12 +79,18 @@ const Navbar = () => {
     };
   }, []);
 
+  // Handle clicks outside dropdowns
   useEffect(() => {
     const handleOutsideClick = (event: globalThis.MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
+      const target = event.target as Node;
+
+      const clickedInsideDesktop =
+        dropdownRef.current?.contains(target);
+
+      const clickedInsideMobile =
+        mobileNavRef.current?.contains(target);
+
+      if (!clickedInsideDesktop && !clickedInsideMobile) {
         setSubmissionOpen(false);
       }
     };
@@ -103,6 +111,7 @@ const Navbar = () => {
     };
   }, []);
 
+  // Handle section navigation
   const handleNavClick = (
     event: MouseEvent<HTMLAnchorElement>,
     href: string
@@ -132,6 +141,7 @@ const Navbar = () => {
     window.history.replaceState(null, "", href);
   };
 
+  // Render navigation links
   const renderNavLink = (
     item: { label: string; href: string },
     mobile = false
@@ -214,7 +224,7 @@ const Navbar = () => {
               renderNavLink(item)
             )}
 
-            {/* Submission Dropdown */}
+            {/* Desktop Submission Dropdown */}
             <div className="relative" ref={dropdownRef}>
               <button
                 type="button"
@@ -264,6 +274,7 @@ const Navbar = () => {
                   >
                     CFP Overview
                   </a>
+
                   <Link
                     to="/detailed-cfp"
                     onClick={() => {
@@ -280,6 +291,7 @@ const Navbar = () => {
                     Detailed CFP
                     <ExternalLink className="h-4 w-4" />
                   </Link>
+
                   <a
                     href={publicationPolicyUrl}
                     target="_blank"
@@ -304,7 +316,7 @@ const Navbar = () => {
             )}
           </nav>
 
-          {/* Mobile Button */}
+          {/* Mobile Menu Button */}
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -327,6 +339,7 @@ const Navbar = () => {
         {/* Mobile Navigation */}
         {mobileOpen && (
           <nav
+            ref={mobileNavRef}
             id="mobile-navigation"
             aria-label="Mobile navigation"
             className="
@@ -335,6 +348,7 @@ const Navbar = () => {
             "
           >
             <div className="flex flex-col gap-1 pb-2">
+
               {navItems.slice(0, 3).map((item) =>
                 renderNavLink(item, true)
               )}
@@ -345,7 +359,9 @@ const Navbar = () => {
                   type="button"
                   aria-expanded={submissionOpen}
                   aria-controls="mobile-submission-menu"
-                  onClick={() => setSubmissionOpen(!submissionOpen)}
+                  onClick={() =>
+                    setSubmissionOpen((prev) => !prev)
+                  }
                   className={`
                     flex w-full items-center justify-between
                     rounded-lg px-4 py-3 text-left
@@ -357,6 +373,7 @@ const Navbar = () => {
                   `}
                 >
                   Submission
+
                   <ChevronDown
                     className={`h-4 w-4 transition-transform ${submissionOpen ? "rotate-180" : ""
                       }`}
@@ -366,16 +383,45 @@ const Navbar = () => {
                 {submissionOpen && (
                   <div
                     id="mobile-submission-menu"
-                    className="ml-4 mt-1 space-y-1 border-l-2 border-primary/20 pl-3"
+                    className="
+                      ml-4 mt-1 space-y-1
+                      border-l-2 border-primary/20 pl-3
+                    "
                   >
+                    {/* CFP Overview */}
                     <a
                       href="#cfp"
-                      onClick={(event) => handleNavClick(event, "#cfp")}
-                      className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-primary"
+                      onClick={(event) =>
+                        handleNavClick(event, "#cfp")
+                      }
+                      className="
+                        block rounded-md px-3 py-2
+                        text-sm text-muted-foreground
+                        hover:text-primary hover:bg-primary/5
+                      "
                     >
-                      Call for Papers
+                      CFP Overview
                     </a>
 
+                    {/* Detailed CFP */}
+                    <Link
+                      to="/detailed-cfp"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        setSubmissionOpen(false);
+                      }}
+                      className="
+                        flex items-center justify-between
+                        rounded-md px-3 py-2
+                        text-sm text-muted-foreground
+                        hover:text-primary hover:bg-primary/5
+                      "
+                    >
+                      Detailed CFP
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </Link>
+
+                    {/* Publication Policy */}
                     <a
                       href={publicationPolicyUrl}
                       target="_blank"
@@ -384,7 +430,12 @@ const Navbar = () => {
                         setMobileOpen(false);
                         setSubmissionOpen(false);
                       }}
-                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-primary"
+                      className="
+                        flex items-center justify-between
+                        rounded-md px-3 py-2
+                        text-sm text-muted-foreground
+                        hover:text-primary hover:bg-primary/5
+                      "
                     >
                       Publication Policy
                       <ExternalLink className="h-3.5 w-3.5" />
