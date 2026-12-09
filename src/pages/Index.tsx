@@ -35,7 +35,7 @@ const Index = () => {
 
                 <span className="font-semibold">Camera-Ready Submission:</span>
                 <span className="line-through text-slate-500">14 December 2026</span>
-                <span className="font-bold text-red-700">26 December 2026</span>
+                <span className="font-bold text-red-700">22 December 2026</span>
               </div>
             ))}
           </div>
